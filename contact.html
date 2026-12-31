@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacts</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #050505;
+            color: white;
+            font-family: Arial, sans-serif;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        nav {
+            background: rgba(15, 15, 15, 0.85);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+            position: relative;
+            z-index: 10;
+        }
+
+        .navbar-brand {
+            color: white !important;
+            font-weight: bold;
+            letter-spacing: 3px;
+            font-size: 1.5rem;
+        }
+
+        .nav-link {
+            color: rgba(255, 255, 255, 0.75) !important;
+            margin: 0 10px;
+            font-size: 1.1rem;
+            transition: 0.3s;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: #e5c158 !important;
+        }
+
+        .page-title {
+            text-align: center;
+            font-size: clamp(3rem, 7vw, 4.5rem);
+            font-weight: 800;
+            letter-spacing: 5px;
+            margin: 55px 0 15px;
+            color: white;
+            text-shadow: 0 0 25px rgba(212, 175, 55, 0.45);
+            position: relative;
+            z-index: 2;
+        }
+
+        .page-subtitle {
+            text-align: center;
+            font-size: 1.15rem;
+            color: #d8d8d8;
+            margin-bottom: 55px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .contact-container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 0 auto 70px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 35px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .contact-card {
+            min-height: 370px;
+            padding: 40px 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.045);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            border-radius: 22px;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 10px 35px rgba(212, 175, 55, 0.08);
+            transition: 0.4s;
+            animation: fadeIn 1s ease both;
+        }
+
+        .contact-card:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-10px);
+            border-color: #e5c158;
+            box-shadow: 0 15px 45px rgba(212, 175, 55, 0.2);
+        }
+
+        .contact-image {
+            width: 180px;
+            height: 180px;
+            object-fit: contain;
+            margin-bottom: 30px;
+            filter: drop-shadow(0 0 15px rgba(212, 175, 55, 0.25));
+            transition: 0.4s;
+        }
+
+        .contact-card:hover .contact-image {
+            transform: scale(1.08);
+        }
+
+        .contact-heading {
+            font-size: 1.7rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            color: #e5c158;
+        }
+
+        .contact-detail {
+            display: block;
+            font-size: 1.15rem;
+            line-height: 2;
+            color: white;
+            text-decoration: none;
+            transition: 0.3s;
+            overflow-wrap: anywhere;
+        }
+
+        .contact-detail:hover {
+            color: #e5c158;
+        }
+
+        .golden-spinner {
+            width: 650px;
+            height: 650px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            border-top: 3px solid rgba(212, 175, 55, 0.9);
+            border-right: 3px solid rgba(212, 175, 55, 0.4);
+            border-bottom: 3px solid rgba(212, 175, 55, 0.15);
+            border-left: 3px solid rgba(212, 175, 55, 0.55);
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: spin 8s linear infinite;
+            pointer-events: none;
+            z-index: 0;
+            box-shadow: 0 0 35px rgba(212, 175, 55, 0.06);
+        }
+
+        .golden-spinner::before {
+            content: "";
+            position: absolute;
+            inset: 35px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            border-top: 2px solid rgba(255, 215, 100, 0.5);
+            border-right: 2px solid rgba(255, 215, 100, 0.2);
+            animation: spinReverse 12s linear infinite;
+        }
+
+        .golden-spinner::after {
+            content: "";
+            position: absolute;
+            inset: 75px;
+            border-radius: 50%;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.08);
+        }
+
+        @keyframes spin {
+            from {
+                transform: translate(-50%, -50%) rotate(0deg);
+            }
+
+            to {
+                transform: translate(-50%, -50%) rotate(360deg);
+            }
+        }
+
+        @keyframes spinReverse {
+            from {
+                transform: rotate(360deg);
+            }
+
+            to {
+                transform: rotate(0deg);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #c8c8c8;
+            font-size: 0.95rem;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            position: relative;
+            z-index: 2;
+        }
+
+        @media (max-width: 768px) {
+            .contact-container {
+                grid-template-columns: 1fr;
+                width: 90%;
+                gap: 25px;
+            }
+
+            .contact-card {
+                min-height: 330px;
+                padding: 35px 20px;
+            }
+
+            .contact-image {
+                width: 150px;
+                height: 150px;
+            }
+
+            .golden-spinner {
+                width: 450px;
+                height: 450px;
+            }
+
+            .page-title {
+                letter-spacing: 3px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .contact-detail {
+                font-size: 1rem;
+            }
+
+            .contact-heading {
+                font-size: 1.4rem;
+            }
+
+            .golden-spinner {
+                width: 350px;
+                height: 350px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="golden-spinner"></div>
+
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">LHAG</a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse justify-content-end" id="navbarMenu">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="resume.html">Resume</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="projects.html">Projects</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="contact.html">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header>
+        <h1 class="page-title">Contact Me</h1>
+
+        <p class="page-subtitle">
+            Get in touch with me through the following contact details.
+        </p>
+    </header>
+
+    <main class="contact-container">
+
+        <section class="contact-card">
+
+            <img src="EMAIL.jpg" alt="Email Contact" class="contact-image">
+
+            <h2 class="contact-heading">EMAIL ADDRESS</h2>
+
+            <a href="mailto:gameng.lianhenri@dnsc.edu.ph" class="contact-detail">
+                gameng.lianhenri@dnsc.edu.ph
+            </a>
+
+            <a href="mailto:lianhenri0@gmail.com" class="contact-detail">
+                lianhenri0@gmail.com
+            </a>
+
+        </section>
+
+        <section class="contact-card">
+
+            <img src="CELLPHONE.jpg" alt="Cellphone Contact" class="contact-image">
+
+            <h2 class="contact-heading">PHONE NUMBER</h2>
+
+            <a href="tel:09913230318" class="contact-detail">
+                0991 323 0318
+            </a>
+
+        </section>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        const spinner = document.querySelector(".golden-spinner");
+
+        document.addEventListener("mousemove", function(event) {
+            let x = (event.clientX / window.innerWidth - 0.5) * 15;
+            let y = (event.clientY / window.innerHeight - 0.5) * 15;
+
+            spinner.style.marginLeft = x + "px";
+            spinner.style.marginTop = y + "px";
+        });
+    </script>
+
+</body>
+</html>
